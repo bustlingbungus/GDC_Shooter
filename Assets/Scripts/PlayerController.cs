@@ -103,14 +103,21 @@ public class PlayerController : MonoBehaviour
     // reset coyote timer on collision with ground
     void OnCollisionEnter(Collision collision)
     {
-        is_grounded = true;
-        ctimer = CoyoteTime;
+        if (collision.gameObject.layer == 6) // layer 6 is platforming surfaces
+        {
+            is_grounded = true;
+            ctimer = CoyoteTime;
+        }
+
     }
 
 
     // player airborne when leaving ground
     void OnCollisionExit(Collision collision)
     {
-        is_grounded = false;
+        if (collision.gameObject.layer == 6) // layer 6 is platforming surfaces
+        {
+            is_grounded = false;
+        }
     }
 }
