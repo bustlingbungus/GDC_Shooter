@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - pf_surface
+  - Enemy
   layers:
   - Default
   - TransparentFX
