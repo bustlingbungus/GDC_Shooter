@@ -280,6 +280,7 @@ MonoBehaviour:
   LookAngleLimit: 90
   JumpForce: 5
   jumpBind: 32
+  bulletPrefab: {fileID: 9045743765418684255, guid: 76c4a0e29aca16144ac4ab44d2a880af, type: 3}
   CoyoteTime: 0.25
 --- !u!1 &330585543
 GameObject:

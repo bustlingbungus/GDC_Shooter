@@ -6,6 +6,7 @@ TagManager:
   tags:
   - pf_surface
   - Enemy
+  - Bullet
   layers:
   - Default
   - TransparentFX

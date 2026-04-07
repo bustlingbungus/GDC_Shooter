@@ -6,7 +6,12 @@ public class PlayerController : MonoBehaviour
     public float Sensitivity = 1;
     public float LookAngleLimit = 90;
     public float JumpForce = 50;
+
+    public float bulletSpeed = 50;
     public KeyCode jumpBind = KeyCode.Space;
+
+
+    public GameObject bulletPrefab;
 
     GameObject eyes;
     float current_camera_rotation = 0;
@@ -22,6 +27,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
         eyes = transform.GetChild(0).gameObject;
         _rigidbody = GetComponent<Rigidbody>();
     }
@@ -33,10 +39,24 @@ public class PlayerController : MonoBehaviour
         LookAround();
         Jump();
 
+        ShootBullet();
+
         // decrement coyote time when airborne
         if (!is_grounded)
         {
             if (ctimer >= 0) ctimer -= Time.deltaTime;
+        }
+    }
+
+
+    void ShootBullet()
+    {
+        if (Input.GetMouseButtonDown(0)) // 0 is left mouse button
+        {
+            Vector3 spawn = eyes.transform.position + eyes.transform.forward * 1;
+            GameObject bullet = Instantiate(bulletPrefab, spawn, eyes.transform.rotation);
+
+            bullet.GetComponent<Rigidbody>().linearVelocity = eyes.transform.forward * bulletSpeed;
         }
     }
 
