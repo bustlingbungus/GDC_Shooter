@@ -112,10 +112,20 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    void OnCollisionStay(Collision collision)
+    {
+        if (collision.gameObject.tag == "pf_surface") // layer 6 is platforming surfaces
+        {
+            is_grounded = true;
+            ctimer = CoyoteTime;
+        }
+    }
+
+
     // player airborne when leaving ground
     void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.layer == 6) // layer 6 is platforming surfaces
+        if (collision.gameObject.tag == "pf_surface") // layer 6 is platforming surfaces
         {
             is_grounded = false;
         }

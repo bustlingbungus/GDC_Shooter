@@ -698,9 +698,9 @@ GameObject:
   - component: {fileID: 726213293}
   - component: {fileID: 726213292}
   - component: {fileID: 726213291}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Terrain
-  m_TagString: Untagged
+  m_TagString: pf_surface
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -842,9 +842,9 @@ GameObject:
   - component: {fileID: 1358876687}
   - component: {fileID: 1358876686}
   - component: {fileID: 1358876685}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: platform
-  m_TagString: Untagged
+  m_TagString: pf_surface
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
