@@ -8,6 +8,11 @@ public class PlayerController : MonoBehaviour
     public float JumpForce = 50;
     public KeyCode jumpBind = KeyCode.Space;
 
+    public float fireRate = 1f;
+    public float fire_timer = 0;
+    public float bulletSpeed = 50;
+    public GameObject bulletPrefab;
+
     GameObject eyes;
     float current_camera_rotation = 0;
 
@@ -21,6 +26,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         eyes = transform.GetChild(0).gameObject;
         _rigidbody = GetComponent<Rigidbody>();
@@ -33,10 +39,28 @@ public class PlayerController : MonoBehaviour
         LookAround();
         Jump();
 
+        Shoot();
+
         // decrement coyote time when airborne
         if (!is_grounded)
         {
             if (ctimer >= 0) ctimer -= Time.deltaTime;
+        }
+    }
+
+
+    void Shoot()
+    {
+        if (fire_timer > 0) fire_timer -= Time.deltaTime;
+
+        if (Input.GetMouseButton(0) && fire_timer <= 0)
+        {
+            fire_timer = fireRate;
+
+            Vector3 bulletPos = eyes.transform.position + (eyes.transform.forward * 0.25f);
+
+            GameObject bullet = Instantiate(bulletPrefab, bulletPos, eyes.transform.rotation);
+            bullet.GetComponent<Rigidbody>().linearVelocity = eyes.transform.forward * bulletSpeed;
         }
     }
 
@@ -103,14 +127,20 @@ public class PlayerController : MonoBehaviour
     // reset coyote timer on collision with ground
     void OnCollisionEnter(Collision collision)
     {
-        is_grounded = true;
-        ctimer = CoyoteTime;
+        if (collision.gameObject.tag == "pf_surface")
+        {
+            is_grounded = true;
+            ctimer = CoyoteTime;
+        }
     }
 
 
     // player airborne when leaving ground
     void OnCollisionExit(Collision collision)
     {
-        is_grounded = false;
+        if (collision.gameObject.tag == "pf_surface")
+        {
+            is_grounded = false;
+        }
     }
 }
