@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     public KeyCode jumpBind = KeyCode.Space;
 
     public float fireRate = 1f;
-    public float fire_timer = 0;
+    float fire_timer = 0;
     public float bulletSpeed = 50;
     public GameObject bulletPrefab;
 
@@ -23,6 +23,12 @@ public class PlayerController : MonoBehaviour
 
     Rigidbody _rigidbody;
 
+
+
+    [HideInInspector]
+    public bool enable_movement = true;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,11 +41,14 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Move();
-        LookAround();
-        Jump();
+        if (enable_movement)
+        {
+            Move();
+            LookAround();
+            Jump();
 
-        Shoot();
+            Shoot();
+        }
 
         // decrement coyote time when airborne
         if (!is_grounded)
